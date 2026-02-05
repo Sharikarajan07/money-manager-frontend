@@ -23,7 +23,7 @@ export const Login = () => {
       addToast('Welcome back!', 'success');
       navigate('/');
     } catch (error) {
-      addToast(error.response?.data?.message || 'Login failed', 'error');
+      addToast(error.message || 'Login failed', 'error');
     } finally {
       setIsLoading(false);
     }

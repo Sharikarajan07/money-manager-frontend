@@ -19,11 +19,11 @@ export const AuthProvider = ({ children }) => {
     }
   }, [token]);
 
-  const register = useCallback(async (name, email, password, confirmPassword) => {
+  const register = useCallback(async (name, email, password) => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await authAPI.register(name, email, password, confirmPassword);
+      const response = await authAPI.register(name, email, password);
       setToken(response.data.token);
       setUser(response.data.user);
       return response.data;

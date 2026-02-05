@@ -24,7 +24,7 @@ export const Register = () => {
       addToast('Account created successfully!', 'success');
       navigate('/');
     } catch (error) {
-      addToast(error.response?.data?.message || 'Registration failed', 'error');
+      addToast(error.message || 'Registration failed', 'error');
     } finally {
       setIsLoading(false);
     }
